@@ -1,0 +1,28 @@
+# clipboard-monitor.service - Systemd user service for clipboard history daemon
+# Install to: ~/.config/systemd/user/clipboard-monitor.service
+# Enable with: systemctl --user enable --now clipboard-monitor.service
+
+[Unit]
+Description=Wayland Clipboard History Monitor
+Documentation=file://%h/.local/share/clipboard-scripts/README.md
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/clipboard-daemon
+Restart=on-failure
+RestartSec=5
+
+# Keep running even if initial startup fails
+StartLimitInterval=60
+StartLimitBurst=3
+
+# Standard output to journal for debugging
+StandardOutput=journal
+StandardError=journal
+
+# Kill any subprocesses when service stops
+KillMode=mixed
+
+[Install]
+WantedBy=graphical-session.target
